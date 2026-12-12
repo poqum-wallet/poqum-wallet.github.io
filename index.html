@@ -270,14 +270,7 @@ section{padding:96px 0}
 .life li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px var(--ink)}
 .life p{margin-top:8px;font-size:15px}
 
-.words{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:w;font:400 13px 'JetBrains Mono',monospace;color:var(--muted)}
-.words li{counter-increment:w;border:1px solid var(--line);border-radius:8px;padding:9px 10px;white-space:nowrap;overflow:hidden}
-.words li::before{content:counter(w,decimal-leading-zero) " ";opacity:.75}
-.words li::after{content:"•••••";color:var(--text)}
 
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:64px}
-.facts div{border-top:1px solid var(--line);padding-top:20px}
-.facts p{margin-top:8px;font-size:15px}
 
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
@@ -302,10 +295,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
  .life{grid-template-columns:1fr;margin-left:8px}
  .life li{border-top:0;border-left:2px solid var(--line);padding:0 0 28px 28px}
  .life li::before{top:4px;left:-9px}
- .facts{grid-template-columns:1fr;gap:28px;margin-top:40px}
 }
 @media(max-width:700px){.stage,.caps{zoom:.78}}
-@media(max-width:420px){.words{grid-template-columns:repeat(3,1fr)}header .w{gap:12px}}
+@media(max-width:420px){header .w{gap:12px}}
 @media(max-width:360px){header .w{padding:0 14px}.brand{font-size:15px;gap:7px}header .btn{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none;transform:rotateX(-5deg) rotateY(-12deg)}.cap{animation:none}.cap:first-child{opacity:1}html{scroll-behavior:auto}*{transition:none!important}}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
@@ -333,6 +325,58 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 .note.spent .hole{transform:scale(1)}
 .life li{opacity:.65;transition:opacity .3s,border-color .3s}
 .life li.now{opacity:1;border-color:var(--c)}
+#security .rec{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+#security .card{position:relative;background:#F4F1FA;color:#251C66;border-radius:10px;padding:26px 28px 30px;box-shadow:0 30px 60px -20px #000,0 0 60px -20px rgba(109,93,240,.6);transform:rotate(1.2deg)}
+#security .card .chead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #251C66;padding-bottom:10px;margin-bottom:8px;gap:12px}
+#security .card .chead b{font:700 24px 'Bodoni 72',Didot,Georgia,serif}
+#security .card .chead span{font-size:12px;font-weight:600}
+#security .pen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(8,auto);gap:0 20px}
+#security .pen div{display:flex;align-items:flex-end;gap:6px;height:32px;border-bottom:1px solid #B9B1DE}
+#security .pen i{font:500 11px 'JetBrains Mono',monospace;font-style:normal;color:#6A5FB0;padding-bottom:3px}
+#security .pen svg{flex:1;min-width:0;height:22px;margin-bottom:2px}
+#security .pen path{fill:none;stroke:#1F2F8F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .28s linear}
+#security .pen path.ink{stroke-dashoffset:0}
+#security .seal{position:absolute;right:-18px;bottom:-30px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8B7BFF,#4B38B8 70%);border:5px double #D9D3FF;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;opacity:0;transform:scale(2) rotate(-20deg);transition:.3s cubic-bezier(.2,1.4,.4,1)}
+#security .seal img{width:46px;height:46px}
+#security .card.sealed .seal{opacity:1;transform:scale(1) rotate(-8deg)}
+#security .flow{display:grid;grid-template-columns:2.4fr 70px 1fr;align-items:center;margin-top:40px}
+#security .pc{border:2px solid #6D5DF0;border-radius:22px;padding:22px;background:#110F24;box-shadow:0 0 60px -20px rgba(109,93,240,.6)}
+#security .pc>b,#security .net>b{display:block;font-size:15px;margin-bottom:16px}
+#security .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+#security .box{border:1px solid #2A2747;border-radius:14px;padding:14px;background:#14122A;min-height:168px;transition:border-color .3s,box-shadow .3s}
+#security .box.now{border-color:#B4ABFF;box-shadow:0 0 28px -8px #6D5DF0}
+#security .box h3{margin:0 0 10px;font-size:13.5px}
+#security .data{font:400 12px/1.7 'JetBrains Mono',monospace;color:#ABA8C9;word-break:break-all}
+#security .never{margin-top:14px;font-size:14px;color:#52D6A0;font-weight:600}
+#security .wire{position:relative;height:2px;background:repeating-linear-gradient(90deg,#6F6C8F 0 6px,transparent 6px 12px)}
+#security .wire i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#E8B45A;animation:go 2.2s linear infinite}
+#security .wire i+i{animation-delay:1.1s}
+@keyframes go{from{left:0;opacity:0}15%,85%{opacity:1}to{left:calc(100% - 12px);opacity:0}}
+#security .net{border:1px dashed #6F6C8F;border-radius:22px;padding:22px}
+#security .net p{font-size:14px}#security .net .tag{display:inline-block;margin:10px 6px 0 0;padding:3px 10px;border-radius:99px;border:1px solid #6b5527;color:#E8B45A;font-size:12.5px}
+#security .rec .lead{margin-top:18px}
+#security .second{margin-top:96px}
+#security .steps{grid-template-columns:1fr 1fr 1.3fr}
+#security .lockhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#security .lockhead h3{margin:0}
+#security .sw{position:relative;width:42px;height:24px;border-radius:99px;border:0;background:#2A2747;cursor:pointer;flex:none}
+#security .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+#security .sw[aria-checked=true]{background:#6366E8}
+#security .sw[aria-checked=true] i{transform:translateX(18px)}
+#security .after{display:block;font-size:12.5px;color:#8D8AAE;margin-bottom:6px}
+#security .mins{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;transition:opacity .2s}
+#security .mins button{font:600 12.5px Inter,system-ui,sans-serif;color:#C9C7E3;background:#100E1D;border:1px solid #2A2747;border-radius:9px;padding:7px 0;cursor:pointer}
+#security .mins button[aria-pressed=true]{background:#262445;border-color:#8B8CF8;color:#fff}
+#security .off .mins{opacity:.35}
+#security .four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+#security .four>div{border-top:2px solid #2A2747;padding-top:18px}
+#security .four h3{font-size:17px;margin-bottom:6px}
+#security .four p{font-size:14.5px}
+@media(max-width:900px){#security .rec,#security .flow{grid-template-columns:minmax(0,1fr)}#security .rec{gap:44px}#security .steps{grid-template-columns:minmax(0,1fr)}#security .box{min-height:0}#security .four{grid-template-columns:1fr 1fr}
+ #security .second{margin-top:72px}#security .wire{width:2px;height:60px;margin:0 auto;background:repeating-linear-gradient(#6F6C8F 0 6px,transparent 6px 12px)}#security .wire i{left:-5px;animation-name:down}
+ @keyframes down{from{top:0;opacity:0}15%,85%{opacity:1}to{top:calc(100% - 12px);opacity:0}}}
+@media(max-width:520px){#security .four{grid-template-columns:1fr}#security .card{padding:18px 14px 24px}#security .pen{gap:0 8px}#security .seal{right:-6px;width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){#security .wire i{animation:none;left:45%}}
 </style>
 </head>
 <body>
@@ -416,16 +460,36 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 </div></section>
 
 <section id="security" class="band"><div class="w">
-  <div class="split">
-    <div>
-      <h2>24 words. Write them on paper.</h2>
-      <p class="lead">Your recovery phrase restores your wallet. Anyone who has it can take your funds, so never share it or type it into a website.</p>
+  <div class="rec">
+    <div><h2>24 words. Write them on paper.</h2><p class="lead">Your recovery phrase restores your wallet. Anyone who has it can take your funds, so never share it or type it into a website.</p></div>
+    <div class="card" id="card" role="img" aria-label="A paper recovery card being filled in with 24 hidden words">
+      <div class="chead"><b>Recovery card</b><span>Keep offline</span></div><div class="pen" id="pen"></div>
+      <div class="seal"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQgNyAyMzIgMjMyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgo8dGl0bGUgaWQ9InQiPlBvcXVtIFdhbGxldCBvd2w8L3RpdGxlPgo8cG9seWdvbiBwb2ludHM9IjI4LDE4IDEyMCw3MCAyMTIsMTggMjI0LDExOCAxODIsMjAyIDEyMCwyMjggNTgsMjAyIDE2LDExOCIgZmlsbD0iIzRGNDZFNSIvPgo8cG9seWdvbiBwb2ludHM9IjI4LDE4IDcwLDYyIDE2LDExOCIgZmlsbD0iIzYzNjZGMSIvPgo8cG9seWdvbiBwb2ludHM9IjIxMiwxOCAxNzAsNjIgMjI0LDExOCIgZmlsbD0iIzQzMzhDQSIvPgo8cG9seWdvbiBwb2ludHM9IjE2LDExOCA1OCwyMDIgOTYsMTc2IiBmaWxsPSIjNDMzOENBIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjI0LDExOCAxODIsMjAyIDE0NCwxNzYiIGZpbGw9IiMzNzMwQTMiLz4KPHBvbHlnb24gcG9pbnRzPSI1OCwyMDIgMTIwLDIyOCAxMjAsMTkwIDk2LDE3NiIgZmlsbD0iIzdDM0FFRCIvPgo8cG9seWdvbiBwb2ludHM9IjE4MiwyMDIgMTIwLDIyOCAxMjAsMTkwIDE0NCwxNzYiIGZpbGw9IiM2RDI4RDkiLz4KPHBvbHlnb24gcG9pbnRzPSI3MCw2MiAxMjAsNzAgMTIwLDkwIiBmaWxsPSIjODE4Q0Y4Ii8+Cjxwb2x5Z29uIHBvaW50cz0iMTcwLDYyIDEyMCw3MCAxMjAsOTAiIGZpbGw9IiM2MzY2RjEiLz4KPHBvbHlnb24gcG9pbnRzPSI0MiwxMjAgNTksOTAuNiA5Myw5MC42IDExMCwxMjAgOTMsMTQ5LjQgNTksMTQ5LjQiIGZpbGw9IiNFREU5RkUiLz4KPHBvbHlnb24gcG9pbnRzPSIxMzAsMTIwIDE0Nyw5MC42IDE4MSw5MC42IDE5OCwxMjAgMTgxLDE0OS40IDE0NywxNDkuNCIgZmlsbD0iI0VERTlGRSIvPgo8cG9seWdvbiBwb2ludHM9IjYxLDEyMCA2OC41LDEwNyA4My41LDEwNyA5MSwxMjAgODMuNSwxMzMgNjguNSwxMzMiIGZpbGw9IiMxRTFCNEIiLz4KPHBvbHlnb24gcG9pbnRzPSIxNDksMTIwIDE1Ni41LDEwNyAxNzEuNSwxMDcgMTc5LDEyMCAxNzEuNSwxMzMgMTU2LjUsMTMzIiBmaWxsPSIjMUUxQjRCIi8+Cjxwb2x5Z29uIHBvaW50cz0iMTIwLDEyOCAxMjAsMTc2IDExMCwxNTIiIGZpbGw9IiNDNEI1RkQiLz4KPHBvbHlnb24gcG9pbnRzPSIxMjAsMTI4IDEzMCwxNTIgMTIwLDE3NiIgZmlsbD0iI0E3OEJGQSIvPgo8L3N2Zz4K" alt="">SEALED</div>
     </div>
-    <ol class="words" aria-label="A 24-word recovery phrase, hidden"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
   </div>
-  <div class="facts">
+
+  <h2 class="second">Your keys stay on your computer.</h2>
+  <div class="flow" id="flow">
+    <div class="pc"><b>Your computer</b>
+      <div class="steps">
+        <div class="box"><h3>24-word phrase</h3><div class="data" id="d1"></div></div>
+        <div class="box"><h3>Encrypted with AES-256-GCM</h3><div class="data" id="d2">waiting</div></div>
+        <div class="box">
+          <div class="lockhead"><h3>Auto-lock</h3><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Auto-lock"><i></i></button></div>
+          <span class="after">Lock after</span>
+          <div class="mins" role="group" aria-label="Auto-lock time"><button aria-pressed="false">1 min</button><button aria-pressed="true">5 min</button><button aria-pressed="false">15 min</button><button aria-pressed="false">30 min</button></div>
+          <div class="data" id="d3" aria-hidden="true">wallet open</div>
+        </div>
+      </div>
+      <p class="never">Your phrase, password and private keys are never sent out.</p>
+    </div>
+    <div class="wire" aria-hidden="true"><i></i><i></i></div>
+    <div class="net"><b>Public Bitcoin services</b><p>They see what is needed to show balances and send payments, plus your IP address.</p><span class="tag">Addresses</span><span class="tag">Signed transactions</span></div>
+  </div>
+
+  <div class="four">
     <div><h3>Encrypted on your device</h3><p>Wallet secrets are encrypted with AES-256-GCM, using a key derived from your password.</p></div>
-    <div><h3>Locks itself</h3><p>Auto-lock is on by default, after 5 minutes. You can change the time.</p></div>
+    <div><h3>You set the lock timer</h3><p>Auto-lock is on by default, after 5 minutes. In settings, pick 1, 5, 15 or 30 minutes, or turn it off.</p></div>
     <div><h3>No account, no tracking</h3><p>There is no sign-up, advertising, analytics or telemetry.</p></div>
     <div><h3>Code you can read</h3><p>The wallet is published under the Apache 2.0 license, with a Rust signing engine compiled to WebAssembly.</p></div>
   </div>
@@ -505,6 +569,34 @@ function run(n){show(n);
 if(still||!window.IntersectionObserver){show(2);return}
 show(0);
 new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v===visible)return;visible=v;clearTimeout(timer);if(v)run(0)},{threshold:.35}).observe(note);
+})();
+</script>
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver;
+var pen=document.getElementById('pen'),card=document.getElementById('card'),seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(var i=1;i<=24;i++){var d='M2 14',x=2,n=5+Math.floor(rnd()*4);for(var k=0;k<n;k++){var up=rnd()<.22?2:8+rnd()*4;d+=' C'+(x+2)+' '+up+' '+(x+9)+' '+up+' '+(x+7)+' 14 S'+(x+11)+' 18 '+(x+11)+' 14';x+=11}
+ var row=document.createElement('div');row.innerHTML='<i>'+(i<10?'0':'')+i+'</i><svg viewBox="0 0 100 22" preserveAspectRatio="xMinYMid meet"><path pathLength="1" d="'+d+'"/></svg>';pen.appendChild(row)}
+var ink=pen.querySelectorAll('path'),$=function(i){return document.getElementById(i)},d1=$('d1'),d2=$('d2'),d3=$('d3'),sw=$('sw'),flow=$('flow');
+var boxes=flow.querySelectorAll('.box'),mins=flow.querySelectorAll('.mins button'),lockBox=boxes[2],minutes=5,on=true;
+function loop(el,play){var t=[],seen=false;function later(f,ms){t.push(setTimeout(f,ms))}
+ new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v===seen)return;seen=v;t.forEach(clearTimeout);t=[];if(v)run()},{threshold:.25}).observe(el);
+ function run(){t.forEach(clearTimeout);t=[];play(later,run)}}
+function hx(n){var s='';while(s.length<n)s+='0123456789abcdef'[Math.random()*16|0];return s}
+d1.innerHTML=new Array(7).join('•••• •••• •••• ••••<br>');
+function idleLock(){d3.textContent=on?'wallet open':'stays unlocked'}
+function setLock(){sw.setAttribute('aria-checked',on);lockBox.classList.toggle('off',!on);mins.forEach(function(b){b.setAttribute('aria-pressed',+b.textContent.split(' ')[0]===minutes)});idleLock()}
+sw.onclick=function(){on=!on;setLock()};
+mins.forEach(function(b){b.onclick=function(){minutes=+b.textContent.split(' ')[0];on=true;setLock();d3.textContent='locks after '+minutes+' min'}});
+if(still){ink.forEach(function(p){p.classList.add('ink')});card.classList.add('sealed');d2.textContent=hx(96);return}
+loop(card,function(later,again){card.classList.remove('sealed');ink.forEach(function(p){p.classList.remove('ink')});
+ ink.forEach(function(p,i){later(function(){p.classList.add('ink')},500+i*190)});later(function(){card.classList.add('sealed')},500+24*190+400);later(again,9000)});
+function now(i){boxes.forEach(function(b,k){b.classList.toggle('now',k===i)})}
+loop(flow,function(later,again){d2.textContent='waiting';idleLock();now(0);
+ later(function(){now(1);for(var i=0;i<14;i++)later(function(){d2.textContent=hx(96)},i*110)},1800);
+ later(function(){now(2);if(!on){idleLock();return}[5,4,3,2,1,0].forEach(function(k,i){later(function(){if(!on){idleLock();return}var left=Math.ceil(minutes*k/5);d3.textContent=k?'locks in '+left+':00':'🔒 locked'},i*420)})},4000);
+ later(again,8500)});
 })();
 </script>
 </body>
