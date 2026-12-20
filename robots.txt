@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://poqum-wallet.github.io/sitemap.xml
